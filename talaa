@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوة خاصة لعيد الحب لتالا</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #4a4a4a;
+            overflow: hidden;
+            position: relative; /* لتموضع زر الموسيقى */
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            border: 2px solid #fff;
+            animation: fadeIn 2s ease-in;
+            position: relative;
+            z-index: 10; /* لجعل الكارد فوق أية تأثيرات أخرى */
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .heart {
+            color: #e74c3c;
+            font-size: 50px;
+            animation: beat 1.2s infinite;
+            display: inline-block;
+            margin: 20px 0;
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .details {
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        .btn-group {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px; /* مسافة بين الأزرار */
+            position: relative; /* لتحديد موقع زر "لا" الهارب */
+        }
+
+        button {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            position: relative; /* لتحديد موقع زر "لا" */
+        }
+
+        .btn-yes {
+            background-color: #d63384;
+            color: white;
+            z-index: 5; /* لجعل زر نعم فوق زر لا إذا تداخلا */
+        }
+
+        .btn-yes:hover {
+            background-color: #b02a6b;
+            transform: scale(1.1);
+        }
+
+        .btn-no {
+            background-color: #cccccc;
+            color: #666666;
+            transition: all 0.2s ease-out; /* حركة سريعة لزر لا */
+        }
+
+        .btn-no:hover {
+            transform: scale(0.95);
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        /* زر تشغيل الموسيقى */
+        #music-toggle {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 20; /* ليكون فوق كل شيء */
+        }
+        #music-toggle:hover {
+            background-color: rgba(255, 255, 255, 1);
+        }
+    </style>
+</head>
+<body>
+
+    <button id="music-toggle" onclick="toggleMusic()">🔊</button>
+    <audio id="background-music" loop>
+        <source src="https://www.learningcontainer.com/wp-content/uploads/2020/02/Kalimba.mp3" type="audio/mpeg">
+        متصفحك لا يدعم تشغيل الصوت.
+    </audio>
+
+    <div class="card">
+        <div class="heart">❤</div>
+        <h1>إلى حبيبة فؤادي وروح الروح تالا،،</h1>
+        <p>هل تقبلين دعوتي لنحتفل بعيد الحب؟</p>
+        <p class="details">مع أن أيامي كلها معكِ حب.</p>
+        
+        <div class="details">
+            <p><strong>📅 الموعد:</strong> مساء 14 فبراير</p>
+            <p><strong>⏰ الوقت:</strong> 8:00 مساءً</p>
+            <p><strong>📍 المكان:</strong> حيث نصنع أجمل الذكريات معاً</p>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-yes" onclick="answer('yes')">نعم</button>
+            <button class="btn-no" id="noButton" onmouseover="moveNoButton()" onclick="answer('no')">لا</button>
+        </div>
+
+        <p class="footer-text">قلبي ينبض شوقًا للقائك!</p>
+    </div>
+
+    <script>
+        const music = document.getElementById('background-music');
+        const musicToggle = document.getElementById('music-toggle');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicToggle.textContent = '🔇';
+            } else {
+                music.play().catch(error => {
+                    console.log('تشغيل الموسيقى فشل:', error);
+                    alert('المتصفح يمنع التشغيل التلقائي للموسيقى. يرجى التفاعل مع الصفحة أولاً.');
+                });
+                musicToggle.textContent = '🔊';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        function moveNoButton() {
+            const noButton = document.getElementById('noButton');
+            const cardRect = noButton.closest('.card').getBoundingClientRect();
+            const buttonRect = noButton.getBoundingClientRect();
+
+            const maxX = cardRect.width - buttonRect.width - 40; // 40px padding
+            const maxY = cardRect.height - buttonRect.height - 40; // 40px padding
+
+            // مولد أرقام عشوائية لزر لا
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            // تطبيق الموقع العشوائي مع الحفاظ على الأزرار ضمن حدود الكارد
+            noButton.style.position = 'absolute';
+            noButton.style.left = `${randomX}px`;
+            noButton.style.top = `${randomY}px`;
+            noButton.style.transform = 'translate(-50%, -50%)'; // لتوسيط الزر على إحداثياته الجديدة
+        }
+
+        function answer(choice) {
+            if (choice === 'yes') {
+                alert('يا لها من سعادة! أنتظرك بفارغ الصبر يا تالا! ❤️');
+            } else {
+                alert('لا يوجد خيار "لا" في هذا اليوم الخاص! 😉 حاول مرة أخرى!');
+                // يمكننا إرجاع الزر لمكانه الأصلي أو جعله يختفي
+                const noButton = document.getElementById('noButton');
+                noButton.style.position = 'static'; // يعيده لمكانه الطبيعي في flow الصفحة
+                noButton.style.transform = 'none';
+            }
+        }
+    </script>
+
+</body>
+</html>
